@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العباقرة - إنجليزي أولى إعدادي 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --bg-color: #f8fafc;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-color); 
+            color: #334155;
+        }
+        .en-text { font-family: 'Nunito', sans-serif; direction: ltr; display: inline-block;}
+        .en-block { font-family: 'Nunito', sans-serif; direction: ltr; text-align: left;}
+        
+        /* Animations */
+        .fade-in { animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        
+        /* Interactive Cards */
+        .interactive-card {
+            transition: all 0.3s ease;
+            background: white;
+            border-radius: 1rem;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .interactive-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.2);
+        }
+        
+        .speak-btn {
+            transition: all 0.2s;
+        }
+        .speak-btn:active { transform: scale(0.9); }
+        
+        /* Sub-tabs */
+        .sub-tab.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.39);
+        }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- Hero Header -->
+    <header class="bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400 text-white pt-16 pb-12 px-6 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+            <div class="absolute -top-20 -left-20 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl opacity-70 animate-blob"></div>
+            <div class="absolute top-20 -right-20 w-72 h-72 bg-yellow-300 rounded-full mix-blend-overlay filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center relative z-10">
+            <div class="text-center md:text-right mb-8 md:mb-0">
+                <span class="bg-yellow-400 text-indigo-900 px-4 py-1 rounded-full font-bold text-sm mb-4 inline-block shadow-md">منهج 2026 المطور</span>
+                <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tight drop-shadow-lg">أبطال الإنجليزي 🚀</h1>
+                <p class="text-2xl font-bold opacity-95">الصف الأول الإعدادي - الفصل الدراسي الثاني</p>
+            </div>
+            <div class="bg-white/10 p-6 rounded-3xl backdrop-blur-md border border-white/30 text-center shadow-xl">
+                <div class="text-6xl mb-2">🤖</div>
+                <p class="font-black text-xl mb-1">المعلم الذكي</p>
+                <p class="text-sm opacity-90">اضغط على أي كلمة أو جملة<br>لسماع النطق الصحيح</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation (Units) -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex overflow-x-auto p-2 gap-2 scrollbar-hide">
+            <button onclick="changeUnit('u7')" id="nav-u7" class="unit-nav flex-shrink-0 bg-indigo-600 text-white px-8 py-4 rounded-2xl font-black text-lg transition-all shadow-md">Unit 7: Civilization</button>
+            <button onclick="changeUnit('u8')" id="nav-u8" class="unit-nav flex-shrink-0 bg-slate-100 text-slate-600 hover:bg-indigo-50 px-8 py-4 rounded-2xl font-black text-lg transition-all">Unit 8: Family</button>
+            <button onclick="changeUnit('u9')" id="nav-u9" class="unit-nav flex-shrink-0 bg-slate-100 text-slate-600 hover:bg-indigo-50 px-8 py-4 rounded-2xl font-black text-lg transition-all">Unit 9: Make it</button>
+            <button onclick="changeUnit('u10')" id="nav-u10" class="unit-nav flex-shrink-0 bg-slate-100 text-slate-600 hover:bg-indigo-50 px-8 py-4 rounded-2xl font-black text-lg transition-all">Unit 10: My Home</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-6 mt-6">
+        
+        <!-- Unit Title Area -->
+        <div id="unit-header" class="text-center mb-10 fade-in">
+            <h2 class="text-4xl font-black text-indigo-900 mb-2 en-text" id="unit-title-en">Unit 7: Reviving the Spirit of Civilization</h2>
+            <p class="text-2xl font-bold text-slate-500" id="unit-title-ar">إحياء روح الحضارة</p>
+        </div>
+
+        <!-- Sub Navigation (Sections) -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10 fade-in bg-white p-3 rounded-3xl shadow-sm border border-slate-200">
+            <button onclick="changeSection('vocab')" id="sec-vocab" class="sub-tab active px-6 py-3 rounded-2xl font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-2"><span>📖</span> قاموس الكلمات</button>
+            <button onclick="changeSection('reading')" id="sec-reading" class="sub-tab px-6 py-3 rounded-2xl font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-2"><span>📚</span> القراءة والاستماع</button>
+            <button onclick="changeSection('grammar')" id="sec-grammar" class="sub-tab px-6 py-3 rounded-2xl font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-2"><span>⚖️</span> القواعد (Grammar)</button>
+            <button onclick="changeSection('story')" id="sec-story" class="sub-tab px-6 py-3 rounded-2xl font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-2"><span>🦆</span> القصة المقررة</button>
+            <button onclick="changeSection('paragraphs')" id="sec-paragraphs" class="sub-tab px-6 py-3 rounded-2xl font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-2"><span>✍️</span> البراجرافات</button>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <div id="content-area" class="fade-in min-h-[50vh]">
+            <!-- Content gets injected here via JS -->
+        </div>
+
+    </main>
+
+    <script>
+        const synth = window.speechSynthesis;
+        let currentUnit = 'u7';
+        let currentSection = 'vocab';
+
+        // --- MASSIVE DATA OBJECT FOR UNITS 7, 8, 9, 10 ---
+        const curriculumData = {
+            u7: {
+                titleEn: "Unit 7: Reviving the Spirit of Civilization",
+                titleAr: "إحياء روح الحضارة",
+                vocab: [
+                    {en: "parade", ar: "عرض احتفال / موكب", type: "n"}, {en: "vehicle", ar: "مركبة", type: "n"},
+                    {en: "royal", ar: "ملكي", type: "adj"}, {en: "costumes", ar: "أزياء خاصة", type: "n"},
+                    {en: "mummies", ar: "مومياوات", type: "n"}, {en: "preserve", ar: "يحفظ / يصون", type: "v"},
+                    {en: "ceremonies", ar: "مراسم / طقوس", type: "n"}, {en: "grand", ar: "كبير / مهيب", type: "adj"},
+                    {en: "bury", ar: "يدفن", type: "v"}, {en: "expert", ar: "خبير", type: "n"},
+                    {en: "witness", ar: "يشهد", type: "v"}, {en: "ancestors", ar: "أجداد / أسلاف", type: "n"},
+                    {en: "square", ar: "ميدان", type: "n"}, {en: "glorious", ar: "عظيم / عريق", type: "adj"},
+                    {en: "crowds", ar: "حشود", type: "n"}, {en: "pride", ar: "فخر", type: "n"},
+                    {en: "gather", ar: "يحتشد", type: "v"}, {en: "heritage", ar: "تراث", type: "n"},
+                    {en: "magnificent", ar: "رائع", type: "adj"}, {en: "exhibition", ar: "معرض", type: "n"},
+                    {en: "artifacts", ar: "قطع أثرية", type: "n"}, {en: "symbol", ar: "رمز", type: "n"},
+                    {en: "civilization", ar: "حضارة", type: "n"}, {en: "blend", ar: "مزيج", type: "n"},
+                    {en: "breathtaking", ar: "مذهل", type: "adj"}, {en: "advice", ar: "نصيحة", type: "n"},
+                    {en: "historians", ar: "مؤرخين", type: "n"}, {en: "disturb", ar: "يزعج", type: "v"}
+                ],
+                reading: [
+                    {
+                        title: "The Pharaohs’ Golden Parade",
+                        type: "Reading (Lesson 1)",
+                        text: "On Saturday, April 3, 2021, Egypt amazed the world with a once-in-a-lifetime event-the move of 22 royal mummies from the Egyptian Museum in Tahrir Square to the National Museum of Egyptian Civilization.\n\nThe streets of Cairo shone with golden lights as crowds gathered to witness history come alive. The mummies of great pharaohs such as Ramses II and Queen Hatshepsut began their journey through the city in a grand parade called The Pharaohs’ Golden Parade.\n\nEach mummy was carefully placed in a specially designed vehicle decorated with ancient symbols and protected by security teams. Along the route, soldiers, musicians, and performers in traditional costumes honored Egypt’s glorious past with performances inspired by ancient ceremonies."
+                    },
+                    {
+                        title: "Discovering the Grand Egyptian Museum",
+                        type: "Reading (Lesson 3)",
+                        text: "The Grand Egyptian Museum (GEM) is one of Egypt’s most magnificent cultural projects. It is located near the Giza Pyramids. It stands as a bridge between Egypt’s great past and its promising future. Designed with modern buildings, glass fronts, and large exhibition halls, the museum covers over 480.000 square meters, making it the world’s largest archaeological museum for a single civilization.\n\nThe GEM will house more than 100.000 artifacts that tell the story of Ancient Egypt. What makes the museum special is its blend of tradition and technology. Interactive displays, 3D models, and digital guides allow visitors to explore Ancient Egypt in a new way."
+                    }
+                ],
+                grammar: [
+                    {
+                        ruleEn: "must / mustn't",
+                        ruleAr: "يجب أن / لا يجب أن (للقواعد والإلزام الهام والتحريم)",
+                        examples: [
+                            "You must follow the teacher’s instructions.",
+                            "Students mustn't shout in the classroom.",
+                            "We must respect historical sites."
+                        ]
+                    },
+                    {
+                        ruleEn: "have to / has to / don't have to",
+                        ruleAr: "مضطر أن / لست مضطراً (للإلزام الخارجي وعدم الضرورة)",
+                        examples: [
+                            "We have to wear our school uniform every day.",
+                            "She has to follow the rules in the museum.",
+                            "I don't have to get up early tomorrow because it is a holiday!"
+                        ]
+                    }
+                ],
+                story: {
+                    title: "The Golden Goose - Chapter 1",
+                    vocab: [
+                        {en: "selfish", ar: "أناني"}, {en: "succeed", ar: "ينجح"},
+                        {en: "injure", ar: "يصيب"}, {en: "slip", ar: "ينزلق"},
+                        {en: "axe", ar: "فأس"}, {en: "forever", ar: "للأبد"}
+                    ],
+                    text: "Once upon a time, there was a poor man who had three sons. The eldest was proud and selfish, the middle son was clever but unkind, and the youngest was kind and often laughed. People called him Dummling, yet he had a good heart.\n\nOne day, their father sent each son into the forest to cut wood. The eldest brother went first. As he worked, an old man came closer to him, asking for food and water. The eldest son, thinking only of himself, rudely refused. Soon after, his axe slipped, and he injured his hand."
+                },
+                paragraphs: [
+                    {
+                        title: "Egyptian royal mummies",
+                        text: "On April 3, 2021, Egypt moved 22 royal mummies to a new museum. The mummies were from old kings and queens. They went from Tahrir Square to the new museum in Cairo. The streets had bright lights. Many people watched the big show. The mummies were in special cars to keep them safe. The parade showed that Egypt loves its history."
+                    },
+                    {
+                        title: "Visiting the Grand Egyptian Museum",
+                        text: "Visiting the Grand Egyptian Museum is very nice. Many Egyptians feel proud when they go there. You must follow the rules in the museum. You must respect the old mummies and statues. You must not touch anything. You should talk in a low voice. You have to buy a ticket before you go. A good visit helps us keep Egypt’s history safe."
+                    }
+                ]
+            },
+            
+            u8: {
+                titleEn: "Unit 8: Family Values and Roles",
+                titleAr: "قيم العائلة وأدوارها",
+                vocab: [
+                    {en: "responsibility", ar: "مسؤولية", type: "n"}, {en: "siblings", ar: "أشقاء", type: "n"},
+                    {en: "chores", ar: "أعمال منزلية", type: "n"}, {en: "respect", ar: "يحترم / احترام", type: "v/n"},
+                    {en: "support", ar: "يدعم / دعم", type: "v/n"}, {en: "traditions", ar: "تقاليد", type: "n"},
+                    {en: "celebrate", ar: "يحتفل", type: "v"}, {en: "relatives", ar: "أقارب", type: "n"},
+                    {en: "generation", ar: "جيل", type: "n"}, {en: "share", ar: "يشارك", type: "v"},
+                    {en: "advice", ar: "نصيحة", type: "n"}, {en: "role model", ar: "قدوة", type: "n"},
+                    {en: "encourage", ar: "يشجع", type: "v"}, {en: "value", ar: "قيمة / يقدر", type: "n/v"},
+                    {en: "bond", ar: "رابطة / علاقة", type: "n"}, {en: "appreciate", ar: "يقدر / يمتن", type: "v"},
+                    {en: "elders", ar: "كبار السن", type: "n"}, {en: "community", ar: "مجتمع", type: "n"},
+                    {en: "cooperate", ar: "يتعاون", type: "v"}, {en: "trust", ar: "يثق / ثقة", type: "v/n"}
+                ],
+                reading: [
+                    {
+                        title: "My Family Roles",
+                        type: "Reading (Lesson 1)",
+                        text: "In my family, everyone has an important role to play. My father works hard as an engineer to support us, but he always finds time to help my brother with his math homework. My mother is a teacher, and she teaches us the value of hard work and honesty. \n\nAs siblings, my sister and I share the household chores. I am responsible for taking out the trash and setting the table, while she helps with cooking and washing the dishes. We believe that cooperating at home makes our family bond stronger. On weekends, we often visit our grandparents, showing respect to our elders and listening to their wise stories."
+                    },
+                    {
+                        title: "Family Traditions",
+                        type: "Listening (Lesson 3)",
+                        text: "Family traditions are special activities that families do together regularly. These traditions help build a strong connection between different generations. For example, in our family, we always have a big dinner together every Friday. My aunts, uncles, and cousins all gather at my grandmother’s house. \n\nWe share stories, laugh, and celebrate each other’s achievements. Traditions don’t have to be expensive; even reading a book together every night before bed is a wonderful tradition that creates beautiful memories."
+                    }
+                ],
+                grammar: [
+                    {
+                        ruleEn: "Possessive 's and s'",
+                        ruleAr: "الملكية (استخدام 's للمفرد و s' للجمع)",
+                        examples: [
+                            "This is Ali’s book. (كتاب علي)",
+                            "These are the girls’ bags. (حقائب البنات - جمع منتظم)",
+                            "This is the children’s room. (غرفة الأطفال - جمع شاذ)"
+                        ]
+                    },
+                    {
+                        ruleEn: "Pronouns (Subject, Object, Possessive Adjectives/Pronouns)",
+                        ruleAr: "الضمائر (فاعل، مفعول، صفات ملكية، ضمائر ملكية)",
+                        examples: [
+                            "He is my brother. I love him. (فاعل / مفعول)",
+                            "This is my pen. It is mine. (صفة ملكية / ضمير ملكية)",
+                            "Our house is big. Theirs is small."
+                        ]
+                    }
+                ],
+                story: {
+                    title: "The Golden Goose - Chapter 2",
+                    vocab: [
+                        {en: "roots", ar: "جذور"}, {en: "golden", ar: "ذهبي"},
+                        {en: "feathers", ar: "ريش"}, {en: "inn", ar: "حانة / نُزل"},
+                        {en: "curious", ar: "فضولي"}, {en: "stuck", ar: "عالق / ملتصق"}
+                    ],
+                    text: "Dummling went into the forest and shared his simple meal with the old man. The old man smiled and said, 'Because you have a good heart and shared your food, I will bring you good luck. Cut down that old tree.'\n\nWhen Dummling cut down the tree, he found a goose with feathers of pure gold sitting among the roots. He took the golden goose and went to an inn for the night. The innkeeper had three daughters who were very curious about the golden goose. The eldest daughter tried to pull a golden feather, but her hand got stuck to the goose! The second sister tried to help her, but she got stuck too. The same happened to the youngest sister."
+                },
+                paragraphs: [
+                    {
+                        title: "My Family",
+                        text: "I have a wonderful family. We live in a big house in Cairo. My father is a doctor and my mother is a teacher. I have one brother and one sister. We are a happy family because we love and support each other. We share the chores at home to help our mother. On Fridays, we visit our grandparents and have lunch together. I am very proud of my family."
+                    },
+                    {
+                        title: "How to help at home",
+                        text: "Helping at home is very important. Everyone in the family should share the chores. I always make my bed in the morning. After lunch, I help my mother wash the dishes. My brother takes out the rubbish. We also keep our rooms clean and tidy. When we cooperate, the house becomes beautiful and our parents feel happy and relaxed."
+                    }
+                ]
+            },
+
+            u9: {
+                titleEn: "Unit 9: Make It Yourself",
+                titleAr: "اصنعها بنفسك",
+                vocab: [
+                    {en: "recycle", ar: "يعيد تدوير", type: "v"}, {en: "materials", ar: "مواد خام", type: "n"},
+                    {en: "cardboard", ar: "ورق مقوى", type: "n"}, {en: "plastic", ar: "بلاستيك", type: "n"},
+                    {en: "creativity", ar: "إبداع", type: "n"}, {en: "instructions", ar: "تعليمات", type: "n"},
+                    {en: "tools", ar: "أدوات", type: "n"}, {en: "design", ar: "يصمم / تصميم", type: "v/n"},
+                    {en: "craft", ar: "حرفة / يصنع", type: "n/v"}, {en: "scissors", ar: "مقص", type: "n"},
+                    {en: "glue", ar: "صمغ / يلزق", type: "n/v"}, {en: "decorate", ar: "يزين", type: "v"},
+                    {en: "origami", ar: "فن طي الورق", type: "n"}, {en: "environment", ar: "البيئة", type: "n"},
+                    {en: "measure", ar: "يقيس", type: "v"}, {en: "leather", ar: "جلد", type: "n"},
+                    {en: "metal", ar: "معدن", type: "n"}, {en: "glass", ar: "زجاج", type: "n"},
+                    {en: "useful", ar: "مفيد", type: "adj"}, {en: "waste", ar: "مخلفات / يهدر", type: "n/v"}
+                ],
+                reading: [
+                    {
+                        title: "How to Make a Pencil Case",
+                        type: "Reading (Lesson 1)",
+                        text: "Don’t throw away your old plastic bottles! You can recycle them and make a beautiful pencil case. It is very easy and fun.\n\nFirst, wash the plastic bottle and dry it well. Second, ask an adult to help you cut the bottle in half using scissors. Next, use glue to stick a zipper around the cut edges. Then, you can decorate the outside of the bottle with colored paper or stickers. Finally, put your pens and pencils inside. Now you have a useful craft made by yourself, and you helped protect the environment!"
+                    },
+                    {
+                        title: "The Art of Origami",
+                        type: "Reading (Lesson 3)",
+                        text: "Origami is the traditional Japanese art of paper folding. The word comes from 'ori' meaning 'folding', and 'kami' meaning 'paper'. You only need a square piece of paper to start. You don’t need scissors or glue.\n\nBy following simple instructions, you can turn a flat piece of paper into a beautiful bird, a frog, or a flower. It teaches you patience and creativity. Today, people all over the world enjoy origami. It is a great way to make beautiful decorations for your room without spending money."
+                    }
+                ],
+                grammar: [
+                    {
+                        ruleEn: "The Imperative",
+                        ruleAr: "فعل الأمر (للأمر الإيجابي والنهي)",
+                        examples: [
+                            "Wash the bottle carefully. (أمر مثبت - الفعل في المصدر)",
+                            "Cut the paper into small pieces.",
+                            "Don’t throw away old bottles. (نهي - Don't + المصدر)",
+                            "Never waste your time."
+                        ]
+                    },
+                    {
+                        ruleEn: "Sequence Words",
+                        ruleAr: "كلمات الترتيب (لوصف الخطوات)",
+                        examples: [
+                            "First, boil some water.",
+                            "Next, put the tea in the cup.",
+                            "Then, pour the water.",
+                            "Finally, add some sugar and stir."
+                        ]
+                    }
+                ],
+                story: {
+                    title: "The Golden Goose - Chapter 3",
+                    vocab: [
+                        {en: "procession", ar: "موكب / مسيرة"}, {en: "parson", ar: "قسيس"},
+                        {en: "clerk", ar: "موظف / كاتب"}, {en: "field", ar: "حقل"},
+                        {en: "laugh", ar: "يضحك"}, {en: "serious", ar: "جاد / خطير"}
+                    ],
+                    text: "The next morning, Dummling took the goose and walked away. The three sisters were still stuck to it and had to run behind him! On their way, they met a parson. He saw the girls running after Dummling and tried to pull the youngest sister away, but he got stuck too!\n\nThen, the clerk tried to help the parson, and he got stuck. They were a funny procession: Dummling, the goose, the three sisters, the parson, and the clerk. They walked through the fields, and everyone who saw them started laughing. Even the serious farmers couldn’t stop smiling at this strange sight."
+                },
+                paragraphs: [
+                    {
+                        title: "Recycling",
+                        text: "Recycling is very important for our environment. It means using old things to make new and useful objects. We should not throw away plastic bottles, glass, or paper. We can recycle them in factories. Also, we can make beautiful crafts at home. For example, we can make a pencil case from an old bottle. Recycling saves money and protects the earth from pollution."
+                    },
+                    {
+                        title: "A useful craft I made",
+                        text: "Last week, I made a very useful craft. I made a toy car for my little brother. I used old cardboard boxes and four plastic bottle caps for the wheels. First, I cut the box and painted it red. Then, I used glue to fix the wheels. My brother was very happy with it. Making things yourself is a great hobby. It makes you creative and helps you use old materials in a good way."
+                    }
+                ]
+            },
+
+            u10: {
+                titleEn: "Unit 10: Welcome to My Home",
+                titleAr: "مرحباً بكم في منزلي",
+                vocab: [
+                    {en: "cushion", ar: "وسادة", type: "n"}, {en: "oven", ar: "فرن", type: "n"},
+                    {en: "roof", ar: "سطح", type: "n"}, {en: "tap", ar: "صنبور / حنفية", type: "n"},
+                    {en: "wood", ar: "خشب", type: "n"}, {en: "wool", ar: "صوف", type: "n"},
+                    {en: "cotton", ar: "قطن", type: "n"}, {en: "stone", ar: "حجر", type: "n"},
+                    {en: "bricks", ar: "طوب", type: "n"}, {en: "mud", ar: "طين", type: "n"},
+                    {en: "statue", ar: "تمثال", type: "n"}, {en: "wallet", ar: "محفظة", type: "n"},
+                    {en: "traditional", ar: "تقليدي", type: "adj"}, {en: "modern", ar: "حديث", type: "adj"},
+                    {en: "furniture", ar: "أثاث", type: "n"}, {en: "comfortable", ar: "مريح", type: "adj"},
+                    {en: "design", ar: "تصميم", type: "n"}, {en: "round", ar: "دائري", type: "adj"},
+                    {en: "triangle", ar: "مثلث", type: "n"}, {en: "painted", ar: "مدهون / مطلي", type: "adj"}
+                ],
+                reading: [
+                    {
+                        title: "Homes in Ancient Egypt",
+                        type: "Reading (Lesson 1)",
+                        text: "In Ancient Egypt, people built their homes near the River Nile. They used mud from the river to make mud bricks. These bricks made very strong walls. The walls kept the homes cool in summer and warm in winter. \n\nMost homes had a flat roof. It was the coolest part of the house, so families often cooked, ate, and even slept there on hot nights. The furniture was simple. They had wooden beds and small boxes to keep their clothes. People used baskets made of reeds to store food. The houses were painted white with red doors."
+                    },
+                    {
+                        title: "Unusual Homes Around the World",
+                        type: "Reading (Lesson 4)",
+                        text: "Not all homes look the same. In some cold countries, people build 'igloos'. An igloo is a house made of blocks of snow and ice! The shape is round, and surprisingly, it is very warm inside. \n\nIn other places with lots of forests, people live in wooden cabins or even treehouses. Treehouses are built high up in the branches of big trees. They are made of wood and rope. Living in a treehouse is like an adventure every day. Today, some architects design modern eco-homes that use solar panels to get electricity from the sun."
+                    }
+                ],
+                grammar: [
+                    {
+                        ruleEn: "made of / was made of",
+                        ruleAr: "مصنوع من (المادة الخام لا تتغير)",
+                        examples: [
+                            "This table is made of wood.",
+                            "The windows are made of glass.",
+                            "In Ancient Egypt, houses were made of mud bricks.",
+                            "What is your wallet made of? It is made of leather."
+                        ]
+                    },
+                    {
+                        ruleEn: "There was / There were",
+                        ruleAr: "كان يوجد (للماضي)",
+                        examples: [
+                            "There was a large oven in the kitchen. (مفرد)",
+                            "There were two beds in the bedroom. (جمع)",
+                            "There wasn't a television in Ancient Egypt.",
+                            "Were there any cars in the past?"
+                        ]
+                    }
+                ],
+                story: {
+                    title: "The Golden Goose - Chapter 4",
+                    vocab: [
+                        {en: "king", ar: "ملك"}, {en: "princess", ar: "أميرة"},
+                        {en: "sad", ar: "حزين"}, {en: "reward", ar: "مكافأة"},
+                        {en: "marry", ar: "يتزوج"}, {en: "burst out laughing", ar: "ينفجر ضاحكاً"}
+                    ],
+                    text: "They came to a city ruled by a king. The king had a beautiful daughter, the princess, but she was always sad. She never smiled or laughed. The king promised a great reward to anyone who could make her laugh.\n\nWhen Dummling arrived in the city with the golden goose and the line of people stuck to it—the three sisters, the parson, the clerk, and now some farmers who tried to help—they walked past the castle. The princess looked out of the window. When she saw this funny procession, she burst out laughing! She laughed and laughed. The king was so happy that he kept his promise, and Dummling married the princess. They lived happily ever after."
+                },
+                paragraphs: [
+                    {
+                        title: "My Home",
+                        text: "I live in a beautiful and comfortable home. It is a modern flat in a big building. My home has three bedrooms, a large living room, a kitchen, and two bathrooms. In the living room, there is a big sofa made of leather and soft cotton cushions. We also have a large TV on a wooden table. My bedroom is my favorite place. It is painted blue and has a comfortable bed. I help my mother keep our home clean and tidy every day."
+                    },
+                    {
+                        title: "Homes in the past",
+                        text: "Homes in the past were very different from modern homes. In Ancient Egypt, houses were made of mud bricks from the River Nile. They had flat roofs where people slept on hot summer nights. There was no electricity, so they didn't have TVs or computers. The furniture was simple and mostly made of wood. Today, our homes are made of concrete and bricks. We have a lot of modern technology that makes our life easier."
+                    }
+                ]
+            }
+        };
+
+        // --- TTS Engine ---
+        function speakText(text) {
+            synth.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = 0.9;
+            utter.pitch = 1.0;
+            
+            // Try to find a good English voice
+            const voices = synth.getVoices();
+            const preferredVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Google')) || voices.find(v => v.lang.startsWith('en'));
+            if(preferredVoice) utter.voice = preferredVoice;
+            
+            synth.speak(utter);
+        }
+
+        // --- Render Functions ---
+        function renderVocab() {
+            const data = curriculumData[currentUnit].vocab;
+            if(!data || data.length === 0) return `<div class="text-center p-10 text-xl text-slate-400">سيتم إضافة المحتوى قريباً...</div>`;
+            
+            let html = `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">`;
+            data.forEach(word => {
+                html += `
+                <div class="interactive-card p-4 flex flex-col justify-center items-center text-center relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-bl-xl font-bold opacity-0 group-hover:opacity-100 transition-opacity">${word.type}</div>
+                    <h3 class="text-2xl font-black text-indigo-900 en-text mb-2">${word.en}</h3>
+                    <p class="text-slate-600 font-bold">${word.ar}</p>
+                    <button onclick="speakText('${word.en.replace(/'/g, "\\'")}')" class="speak-btn mt-3 bg-indigo-50 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-indigo-600 hover:text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5 10v4a2 2 0 002 2h2.28l3.72 3.72c.4.4 1 .114 1-.56V4.84c0-.674-.6-0.96-1-.56L9.28 8H7a2 2 0 00-2 2z"></path></svg>
+                    </button>
+                </div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderReading() {
+            const data = curriculumData[currentUnit].reading;
+            if(!data || data.length === 0) return `<div class="text-center p-10 text-xl text-slate-400">سيتم إضافة المحتوى قريباً...</div>`;
+            
+            let html = `<div class="space-y-8">`;
+            data.forEach((item, index) => {
+                html += `
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-sky-400 to-indigo-500"></div>
+                    <div class="flex justify-between items-start mb-6 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-xs font-bold mb-2 inline-block">${item.type}</span>
+                            <h3 class="text-2xl md:text-3xl font-black text-slate-800 en-text block">${item.title}</h3>
+                        </div>
+                        <button onclick="speakText('${item.text.replace(/'/g, "\\'").replace(/\n/g, " ")}') " class="speak-btn bg-indigo-100 text-indigo-700 px-4 py-2 rounded-xl font-bold flex items-center gap-2 hover:bg-indigo-600 hover:text-white">
+                            <span>🔊</span> <span class="hidden md:inline">استمع للنص</span>
+                        </button>
+                    </div>
+                    <p class="text-lg md:text-xl leading-relaxed text-slate-600 en-block whitespace-pre-line">${item.text}</p>
+                </div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderGrammar() {
+            const data = curriculumData[currentUnit].grammar;
+            if(!data || data.length === 0) return `<div class="text-center p-10 text-xl text-slate-400">سيتم إضافة المحتوى قريباً...</div>`;
+            
+            let html = `<div class="space-y-6">`;
+            data.forEach(item => {
+                html += `
+                <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-indigo-50">
+                    <h3 class="text-3xl font-black text-indigo-600 en-text mb-2">${item.ruleEn}</h3>
+                    <p class="text-lg font-bold text-slate-600 mb-4 bg-slate-50 p-3 rounded-xl inline-block">${item.ruleAr}</p>
+                    <div class="space-y-3 mt-4">`;
+                
+                item.examples.forEach(ex => {
+                    html += `
+                        <div class="flex items-center justify-between bg-gradient-to-r from-sky-50 to-white p-4 rounded-2xl border border-sky-100 group">
+                            <p class="text-lg font-bold text-slate-700 en-text">${ex}</p>
+                            <button onclick="speakText('${ex.replace(/'/g, "\\'")}')" class="text-sky-500 hover:text-sky-700 p-2 opacity-50 group-hover:opacity-100 transition-opacity">🔊</button>
+                        </div>`;
+                });
+                
+                html += `</div></div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderStory() {
+            const data = curriculumData[currentUnit].story;
+            if(!data || !data.text) return `<div class="text-center p-10 text-xl text-slate-400">سيتم إضافة المحتوى قريباً...</div>`;
+            
+            let html = `
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-amber-200">
+                <div class="text-center mb-8">
+                    <span class="text-6xl mb-4 block">🦆</span>
+                    <h3 class="text-4xl font-black text-amber-600 en-text">${data.title}</h3>
+                </div>
+                
+                <h4 class="text-2xl font-bold text-slate-800 mb-4 border-r-4 border-amber-400 pr-3">أهم الكلمات (Story Vocab)</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">`;
+            
+            data.vocab.forEach(word => {
+                html += `
+                    <div class="bg-amber-50 p-3 rounded-xl text-center border border-amber-100 hover:bg-amber-100 transition-colors cursor-pointer" onclick="speakText('${word.en}')">
+                        <div class="font-bold text-amber-900 en-text text-lg">${word.en}</div>
+                        <div class="text-sm text-slate-600">${word.ar}</div>
+                    </div>`;
+            });
+                
+            html += `
+                </div>
+                
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-2xl font-bold text-slate-800 border-r-4 border-amber-400 pr-3">النص (The Text)</h4>
+                    <button onclick="speakText('${data.text.replace(/'/g, "\\'").replace(/\n/g, " ")}')" class="bg-amber-500 text-white px-5 py-2 rounded-xl font-bold hover:bg-amber-600 transition-colors">🔊 استمع للقصة</button>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl text-xl leading-loose text-slate-700 en-block whitespace-pre-line border border-slate-200 shadow-inner">
+                    ${data.text}
+                </div>
+            </div>`;
+            return html;
+        }
+
+        function renderParagraphs() {
+            const data = curriculumData[currentUnit].paragraphs;
+            if(!data || data.length === 0) return `<div class="text-center p-10 text-xl text-slate-400">سيتم إضافة المحتوى قريباً...</div>`;
+            
+            let html = `<div class="grid md:grid-cols-2 gap-6">`;
+            data.forEach(p => {
+                html += `
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-100 flex flex-col h-full">
+                    <div class="bg-emerald-50 text-emerald-800 font-black text-xl p-4 rounded-2xl mb-4 en-text text-center border border-emerald-200">${p.title}</div>
+                    <p class="text-lg leading-relaxed text-slate-600 en-block flex-grow mb-6">${p.text}</p>
+                    <button onclick="speakText('${p.text.replace(/'/g, "\\'")}')" class="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition-colors mt-auto flex justify-center items-center gap-2">
+                        <span>🔊</span> تدرب على نطق البراجراف
+                    </button>
+                </div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        // --- Controller ---
+        function updateContent() {
+            const contentArea = document.getElementById('content-area');
+            // Quick fade out/in effect
+            contentArea.classList.remove('fade-in');
+            void contentArea.offsetWidth; // trigger reflow
+            contentArea.classList.add('fade-in');
+
+            switch(currentSection) {
+                case 'vocab': contentArea.innerHTML = renderVocab(); break;
+                case 'reading': contentArea.innerHTML = renderReading(); break;
+                case 'grammar': contentArea.innerHTML = renderGrammar(); break;
+                case 'story': contentArea.innerHTML = renderStory(); break;
+                case 'paragraphs': contentArea.innerHTML = renderParagraphs(); break;
+            }
+        }
+
+        function changeSection(section) {
+            currentSection = section;
+            // Update Tab UI
+            document.querySelectorAll('.sub-tab').forEach(el => {
+                el.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-lg');
+                el.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            const activeTab = document.getElementById(`sec-${section}`);
+            activeTab.classList.add('active');
+            
+            updateContent();
+        }
+
+        function changeUnit(unit) {
+            currentUnit = unit;
+            
+            // Update Header Texts
+            document.getElementById('unit-title-en').innerText = curriculumData[unit].titleEn;
+            document.getElementById('unit-title-ar').innerText = curriculumData[unit].titleAr;
+            
+            // Update Top Nav UI
+            document.querySelectorAll('.unit-nav').forEach(el => {
+                el.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                el.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activeNav = document.getElementById(`nav-${unit}`);
+            activeNav.classList.remove('bg-slate-100', 'text-slate-600');
+            activeNav.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+
+            updateContent();
+        }
+
+        // Initialize
+        window.onload = () => {
+            // Load voices
+            synth.getVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = () => synth.getVoices();
+            }
+            updateContent();
+        };
+    </script>
+</body>
+</html>
